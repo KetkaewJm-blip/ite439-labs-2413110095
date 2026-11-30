@@ -45,7 +45,8 @@ void main() {
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
   // TODO: เขียนโค้ดตรงนี้
-  return '';
+  final total=(weight/(height*height)).toStringAsFixed(2);
+  return total;
 }
 
 // ------------------------------------------------------------
@@ -60,17 +61,19 @@ String bmi(double weight, double height) {
 // ------------------------------------------------------------
 String average(List<int> numbers) {
   // TODO
-  return '';
+final total =numbers.reduce((a,b)=>a+b);
+  return(total/numbers.length).toStringAsFixed(2);
 }
 
 int highest(List<int> numbers) {
   // TODO
-  return 0;
+  final maxV =numbers.reduce((a,b)=>a>b ? a:b);
+  return(maxV);
 }
 
 int lowest(List<int> numbers) {
-  // TODO
-  return 0;
+  final minV =numbers.reduce((a,b)=>b>a ? a:b);
+  return(minV);
 }
 
 // ------------------------------------------------------------
@@ -92,7 +95,11 @@ const List<Map<String, dynamic>> students = [
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
   // TODO
-  return [];
+  return list
+    .where((s) => (s['score']as int) >= 80)
+    .map((s) => s['name'] as String)
+    .toList();
+
 }
 
 // ------------------------------------------------------------
@@ -109,7 +116,8 @@ List<String> topStudentNames(List<Map<String, dynamic>> list) {
 // ------------------------------------------------------------
 int nicknameLength(String? nickname) {
   // TODO
-  return 0;
+  final nullnickname = nickname?.length ?? 0;
+  return nullnickname;
 }
 
 // ------------------------------------------------------------
@@ -131,5 +139,10 @@ const List<Map<String, dynamic>> products = [
 
 List<String> topThreeExpensive(List<Map<String, dynamic>> list) {
   // TODO
-  return [];
+  final sort = [...list];
+  sort.sort((a,b) => (b['price'] as int)
+  .compareTo(a['price'] as int));
+  return sort.take(3)
+  .map((p)=> p['name'] as String)
+  .toList();
 }
